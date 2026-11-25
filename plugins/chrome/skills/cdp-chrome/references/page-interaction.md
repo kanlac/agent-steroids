@@ -27,7 +27,7 @@ page.mjs close <target>
 - The goal is the user's, whole, one sentence per part; Jev sees the parts as a numbered list.
 - Fields without a supplied value (date pickers, custom dropdowns) are operated by clicking.
 - Output: status line, the tab(s) left open, a trace with each step's confidence, then the final table.
-- Hand-back statuses: `UNSURE` (low confidence twice), `BLOCKED` (login, CAPTCHA, missing value), `STUCK`, `MAX_STEPS`, `NEEDS_CONFIRMATION` (the next click looks like paying, posting, sending or deleting). Do that step, then `run <target> "<same goal>"`.
+- Hand-back statuses: `UNSURE` (low confidence twice), `BLOCKED` (no offered operation can make progress), `STUCK`, `MAX_STEPS`, `NEEDS_CONFIRMATION` (the next click looks like paying, posting, sending or deleting). Resolve that step within the user's authorization, then `run <target> "<same goal>"`.
 - `DONE` is a belief: one `eval` confirms the outcome. Re-tracing the steps costs more than the run did.
 
 ## Without a key
@@ -54,3 +54,7 @@ Limit count and length inside the expression; output beyond 8K chars is truncate
 ## Limits
 
 Only the viewport is listed (`scroll` for more; a popup may open off-screen, so an empty table after a click usually means scroll). Open shadow DOM is traversed; cross-origin iframes are not. Uploads go through MCP `upload_file`. `clickable` rows are `cursor: pointer` targets without a declared role. Screenshot (`page.mjs shot`) only for canvas, image-only controls or layout questions; `take_snapshot` only on tiny pages that need MCP `fill`/`click` UIDs.
+
+## Verification widgets
+
+The numbered table omits cross-origin frames. If a screenshot shows a verification checkbox, use a small accessibility snapshot to find its UID and click it through the CDP Chrome MCP on the same tab and configured browser. Confirm that the destination loads. If verification stays pending or the control is inaccessible, leave the tab open and report its state.
