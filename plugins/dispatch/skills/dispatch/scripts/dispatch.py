@@ -319,7 +319,7 @@ class Adapter:
     def auto_resume(self, acc, rc, ctx):
         return None
 
-    def build_command(self, *, prompt, model, effort, resume, event_path, result_path):
+    def build_command(self, *, prompt, model, effort, resume, event_path, result_path, fast=False):
         raise NotImplementedError
 
 
@@ -373,7 +373,7 @@ class CodexAdapter(Adapter):
             }
         return None
 
-    def build_command(self, *, prompt, model, effort, resume, event_path, result_path):
+    def build_command(self, *, prompt, model, effort, resume, event_path, result_path, fast=False):
         binary = os.environ.get("DISPATCH_CODEX_BIN") or "codex"
         cmd = [binary]
         top = os.environ.get("CODEX_TOP")
@@ -385,6 +385,7 @@ class CodexAdapter(Adapter):
         cmd.extend([
             "-m", model,
             "-c", f"model_reasoning_effort={effort}",
+            *(["-c", 'service_tier="fast"'] if fast else []),
             "-o", str(result_path),
             "--json",
             prompt,
@@ -446,7 +447,7 @@ class AgyAdapter(Adapter):
             return "ok" if rc in (0, None) else "failed"
         return "failed"
 
-    def build_command(self, *, prompt, model, effort, resume, event_path, result_path):
+    def build_command(self, *, prompt, model, effort, resume, event_path, result_path, fast=False):
         binary = os.environ.get("DISPATCH_AGY_BIN") or "agy"
         cmd = [
             binary, "-p", prompt,
@@ -551,7 +552,7 @@ class CmdAdapter(Adapter):
             }
         return None
 
-    def build_command(self, *, prompt, model, effort, resume, event_path, result_path):
+    def build_command(self, *, prompt, model, effort, resume, event_path, result_path, fast=False):
         binary = os.environ.get("DISPATCH_CMD_BIN") or "cmd"
         cmd = [
             binary, "-p", prompt,
@@ -566,6 +567,7 @@ class CmdAdapter(Adapter):
         return cmd
 
 
+FAST_AGENTS = {"codex"}
 ADAPTERS = {a.key: a for a in (CodexAdapter(), AgyAdapter(), CmdAdapter())}
 
 # Derived from the registry: adding an adapter automatically teaches the
@@ -1103,6 +1105,9 @@ def command_run(args):
     effort = args.effort
     if adapter.key == "agy" and effort != "none":
         raise ValueError("agy has no effort control; explicitly use --effort none")
+    fast = bool(getattr(args, "fast", False))
+    if fast and adapter.key not in FAST_AGENTS:
+        raise SystemExit(f"--fast is only supported for: {', '.join(sorted(FAST_AGENTS))}")
     alias = alias_for(task_dir)
     resume_session, cwd, cwd_overridden = resolve_resume(adapter, task_dir, args.resume, cwd, RUNS_FILE)
 
@@ -1119,6 +1124,7 @@ def command_run(args):
         "agent": adapter.key,
         "model": model,
         "effort": effort,
+        "fast": fast,
         "task_dir": str(task_dir),
         "cwd": str(cwd),
         "prompt_file": str(prompt_file),
@@ -1208,6 +1214,7 @@ def command_run(args):
                 prompt=current_prompt,
                 model=model,
                 effort=effort,
+                fast=fast,
                 resume=resume_session,
                 event_path=ev_path,
                 result_path=out_path,
@@ -1398,6 +1405,7 @@ def build_parser():
     r.add_argument("--prompt-file", required=True, help="提示词文件")
     r.add_argument("--model", required=True, type=nonblank)
     r.add_argument("--effort", required=True, type=nonblank, help="显式选择推理强度；不可调工具必须填 none（agy 仅接受 none）")
+    r.add_argument("--fast", action="store_true", help="Codex 快速档：加 -c service_tier=\"fast\"（会话记录里显示为 priority，更贵更快）；其他工具不支持")
     r.add_argument("--resume", default=None, help="会话号，或 auto（读 task-dir 里的会话号文件）")
     r.add_argument("--issue", action="append", type=issue_argument, metavar="URL", help="关联 http(s) 网址，可重复")
     r.set_defaults(func=command_run)

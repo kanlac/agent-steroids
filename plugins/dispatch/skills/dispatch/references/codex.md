@@ -34,6 +34,12 @@ codex exec --model "$DISPATCH_MODEL_ID" \
 
 若 CLI 会继续读取 stdin，末尾加 `< /dev/null`，避免非交互任务等待输入。
 
+## 快速档（fast mode）
+
+Codex 的快速档是一个配置项：`-c service_tier="fast"`，与模型和 effort 无关，可叠加在任何模型上，更快、额度消耗更多。`dispatch.py run --agent codex --fast` 会自动加上它，续跑和自动重试沿用同一设置，runs 记录里写 `"fast": true`。用户要求、或额度充裕而要缩短等待时才开，默认不开。
+
+核对是否生效：在 `~/.codex/sessions/<日期>/` 里找该会话号的 rollout 文件，`grep '"service_tier"'` 应看到 `"priority"`（2026-12 实测，CLI 0.171）。看不到就标「未验证」，不凭命令行参数下结论。
+
 ## 权限与网络
 
 文件系统、网络和工具权限由 Codex 版本、启动参数及宿主策略共同决定。不要从某个沙箱名称推断网络一定可用或

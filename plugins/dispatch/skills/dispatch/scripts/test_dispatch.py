@@ -165,6 +165,20 @@ class CodexTests(unittest.TestCase):
         self.assertEqual(resumed[1:3], ["exec", "resume"])
         self.assertEqual(resumed[3], "sid")
 
+    def test_fast_adds_service_tier(self):
+        cmd = self.adapter.build_command(
+            prompt="hi", model="m", effort="high", resume=None,
+            event_path=Path("/tmp/e.jsonl"), result_path=Path("/tmp/r.md"), fast=True,
+        )
+        i = cmd.index('service_tier="fast"')
+        self.assertEqual(cmd[i - 1], "-c")
+        self.assertEqual(cmd[-1], "hi")
+        resumed = self.adapter.build_command(
+            prompt="go", model="m", effort="high", resume="sid",
+            event_path=Path("/tmp/e.jsonl"), result_path=Path("/tmp/r.md"), fast=True,
+        )
+        self.assertIn('service_tier="fast"', resumed)
+
     def test_combine_files_sums_attempts(self):
         second = (
             '{"type":"thread.started","thread_id":"01a168a2-b3ce-7642-97ac-598b004b4de3"}\n'
