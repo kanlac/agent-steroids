@@ -25,4 +25,4 @@ cmd -p "读 task.md 并完成其中任务" --model "$MODEL" --effort "$EFFORT" \
 
 ## 收结果
 
-同 `SKILL.md`「收结果」：事件流落盘，产物写文件，退出后先看退出码和事件流里的 `error`。
+同 `references/operations.md`「收结果」：事件流落盘，产物写文件，退出后先看退出码和事件流里的 `error`。

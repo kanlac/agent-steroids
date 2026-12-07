@@ -59,6 +59,7 @@ Findings about cookies, extensions, WebRTC, DNS or policy observed here prove on
 4. **Look only when the table cannot tell you.** `page.mjs shot` or `take_screenshot` (~1K vision tokens) for canvas, image-only controls, layout. Reserve `take_snapshot` for small pages when you need an element ID the numbered table cannot provide.
 5. **Extract with one capped expression.** `page.mjs eval` truncates at 8K chars; in MCP `evaluate_script`, truncate in-script. Never return unbounded DOM or page text.
 6. **Keep private pages away from `run`.** Each step sends the element table and visible text to the TypeSafe API.
+7. **A login page is often an account chooser.** Many sites (Cloudflare among them) show a picker with the signed-in account; click the account shown before reporting that the user must sign in.
 
 ## Accessible verification
 
