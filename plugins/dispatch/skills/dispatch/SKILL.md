@@ -1,6 +1,6 @@
 ---
 name: dispatch
-description: Send a piece of work to a subagent or another model's CLI (Codex, OpenCode, Command Code) and get a usable answer back, including its dispatch.py run and board commands. Use for a single delegation, second-opinion review, independent design, bulk generation, resuming one worker over several rounds, or working a backlog one task at a time. Coordinating several parallel lanes or a batch of 4+ agents belongs to orchestrator.
+description: Send a piece of work to a subagent or another model's CLI (Codex, OpenCode, Command Code, Antigravity `agy`) and get a usable answer back, including its dispatch.py run and board commands. Use for a single delegation, second-opinion review, independent design, bulk generation, resuming one worker over several rounds, or working a backlog one task at a time. Coordinating several parallel lanes or a batch of 4+ agents belongs to orchestrator.
 ---
 
 ## 纲领
