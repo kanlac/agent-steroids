@@ -23,6 +23,11 @@
       "name": "chrome",
       "source": "./plugins/chrome",
       "description": "Optional shared headed Chrome/CDP browser provider"
+    },
+    {
+      "name": "personal",
+      "source": "./plugins/personal",
+      "description": "Kan's personal cross-agent skills: shared-host rules, data-source catalog, Obsidian vault conventions, CJK zip extraction"
     }
   ]
 }

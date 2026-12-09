@@ -33,6 +33,7 @@ claude plugin install steroids@agent-steroids
 claude plugin install chrome@agent-steroids      # 可选：共享有头 Chrome/CDP provider
 claude plugin install dispatch@agent-steroids    # 可选：跨 agent 派发与模型/effort 选择
 claude plugin install telegram@agent-steroids    # Claude Code 专用：Telegram agent 运维
+claude plugin install personal@agent-steroids    # 作者自用：本机规矩、数据源目录、笔记库约定
 ```
 
 验证：
@@ -43,7 +44,7 @@ claude plugin list
 
 ## Codex
 
-适用场景：Codex 使用跨运行时稳定的 skill 插件。Codex marketplace 暴露 `steroids`、`dispatch` 和 `chrome`。
+适用场景：Codex 使用跨运行时稳定的 skill 插件。Codex marketplace 暴露 `steroids`、`dispatch`、`chrome` 和 `personal`。
 
 ```bash
 codex plugin marketplace add kanlac/agent-steroids
@@ -55,12 +56,21 @@ codex plugin add steroids@agent-steroids
 ```bash
 codex plugin add chrome@agent-steroids           # 可选：共享有头 Chrome/CDP provider
 codex plugin add dispatch@agent-steroids         # 可选：跨 agent 派发与模型/effort 选择
+codex plugin add personal@agent-steroids         # 作者自用：本机规矩、数据源目录、笔记库约定
 ```
 
 验证：
 
 ```bash
 codex plugin list
+```
+
+## Antigravity（agy）
+
+agy 不能添加自定义 marketplace，按 GitHub 子目录地址逐个安装，Claude Code 格式会自动转换；装的是副本，仓库更新后用同一地址重装：
+
+```bash
+agy plugin install https://github.com/kanlac/agent-steroids/tree/main/plugins/personal
 ```
 
 ## 安装后检查

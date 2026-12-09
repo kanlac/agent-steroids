@@ -38,6 +38,8 @@ Claude Code、Codex 两种 agent runtime 都支持本仓库，但 runtime 覆盖
 - 私人业务相关的 skill/agent 名称和工作流
 - 特定于个人环境的路径（使用 `~` 或 `$HOME` 代替绝对路径）
 
+例外是 `personal` 插件：放 Kan 自己跨 agent 用的 skill（本机规矩、数据源目录、笔记库约定），可以写自己的工作流和主机名，但凭证、付费账号的接入地址、私人项目与合作方名称、私密文档内容仍不进仓库，放 `~/.env` 或本地文件，skill 里只写变量名。第三方分发的 skill 不收进来。
+
 ## 文档组织（docs/）
 
 - [`docs/research/`](./docs/research/)：调研、对比分析、信息源

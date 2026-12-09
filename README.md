@@ -6,6 +6,7 @@ Claude Code / Codex 通用增强插件集合。这个仓库同时兼容两种 ag
 - `dispatch`：跨 agent 派发，统一模型 / effort 选择、任务交接、结果验收与实时车道看板（`dispatch` skill）；多车道长期编排的编排者准则与批次调度（`orchestrator` skill）。
 - `telegram`：Claude Code 专用的 Telegram agent 运维、通知 MCP、Telegram hook。
 - `chrome`：可选的每 OS 用户一个进程的共享有头 Chrome provider；Claude Code / Codex 安装后随插件提供 `cdp-chrome` MCP 启动器。
+- `personal`：作者自己跨 agent 用的 skill（共享主机规矩、数据源目录、Obsidian 库约定、中文文件名 zip 解压），对他人多半没用。
 
 `steroids`、`dispatch` 和 `chrome` 的 canonical skills 位于 `plugins/<plugin>/skills/` 并可跨 runtime 复用；Claude Code / Codex 通过各自 marketplace 安装；`telegram` 保持 Claude Code 专用。
 
@@ -22,6 +23,7 @@ Claude Code / Codex 通用增强插件集合。这个仓库同时兼容两种 ag
 | [`steroids`](plugins/steroids/) | Claude + Codex | 主体 Skills：文档处理、书籍阅读、PDF 导出、网页剪藏、论文下载、Agent 记忆管理（诊断/整理/吸收），以及 `/song` | 无 | `paper-download` / `clipping` 的登录态或 CAPTCHA 场景需要 `headed-browser` |
 | [`dispatch`](plugins/dispatch/) | Claude + Codex | `dispatch` skill：按任务特长、复杂度和成本选择模型，统一 effort 标尺，sub-agent / 外部模型 CLI 交接与结果验收，以及按编排者隔离、共用服务的零依赖只读车道看板；`orchestrator` skill：多车道编排者准则与批次调度 | Python 3（仅标准库） | 映射到当前 runtime 或本机可用的 agent CLI |
 | [`telegram`](plugins/telegram/) | Claude Code only | `telegram-agents`、`/tg-*`、`/check-release`、`telegram-notify` MCP、Telegram time hook | Claude Code + official Telegram plugin；心跳 workflow 需 Telethon/tmux/launchd | 无 |
+| [`personal`](plugins/personal/) | Claude + Codex + Antigravity | `mac-mini`、`data-sources`、`obsidian-vault`、`cjk-zip` | 无 | 无 |
 | [`chrome`](plugins/chrome/) | Claude + Codex | `cdp-chrome` 每 OS 用户一个进程的共享有头 Chrome provider；Claude/Codex 内置 `cdp-chrome` MCP 启动器，会读取当前用户 steroids 配置 | Chrome、`npx`、Node ≥ 22（`page.mjs` 用内置 WebSocket） | 提供 `headed-browser`，可被 Codex Chrome plugin / 原生 browser-use 替代 |
 
 ## Skills

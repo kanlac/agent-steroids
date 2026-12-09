@@ -1,0 +1,21 @@
+{
+  "name": "personal",
+  "version": "1.0.0",
+  "description": "Kan's personal cross-agent skills: shared-host rules, data-source catalog, Obsidian vault conventions, CJK zip extraction",
+  "author": {
+    "name": "Kan"
+  },
+  "license": "MIT",
+  "keywords": [
+    "personal",
+    "skills"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Agent Steroids Personal",
+    "shortDescription": "Kan's personal cross-agent skills.",
+    "longDescription": "Skills tied to Kan's own machines, data sources and notes, shared by every agent runtime he uses.",
+    "developerName": "Kan",
+    "category": "Productivity"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "personal",
+  "version": "1.0.0",
+  "description": "Kan's personal cross-agent skills: shared-host rules, data-source catalog, Obsidian vault conventions, CJK zip extraction",
+  "author": {
+    "name": "Kan"
+  },
+  "license": "MIT"
+}
