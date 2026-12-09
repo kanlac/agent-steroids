@@ -1,6 +1,6 @@
 ---
 name: mac-mini
-description: Shared-resource rules for the kans-mac-mini host, used by every agent working on it. Use before running heavy jobs (full test suites, batch conversions, corpus scans, builds), before any command that needs GUI permissions (osascript controlling an app, screencapture, clicking in Dorico/Finale or any other app), when the screen shows a clock/screensaver, when disk space is low or you are about to produce large outputs, before deleting temp files or caches, and when files for Kan cannot be sent as attachments.
+description: Shared-resource rules for the kans-mac-mini host, used by every agent working on it. Use before running heavy jobs (full test suites, batch conversions, corpus scans, builds), before any command that needs GUI permissions (osascript controlling an app, screencapture, clicking in Dorico/Finale or any other app), when the screen shows a clock/screensaver, when disk space is low or you are about to produce large outputs, and when files for Kan cannot be sent as attachments.
 ---
 
 # Mac mini 共用资源

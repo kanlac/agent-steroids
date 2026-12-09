@@ -15,8 +15,8 @@
 
 | Runtime | 默认安装 | 可选安装 | 不安装 |
 |---|---|---|---|
-| Claude Code | `steroids` | `dispatch`, `chrome`, `telegram` | 无 |
-| Codex | `steroids` | `dispatch`, `chrome` | `telegram` |
+| Claude Code | `steroids` | `dispatch`, `chrome`, `telegram`, `personal` | 无 |
+| Codex | `steroids` | `dispatch`, `chrome`, `personal` | `telegram` |
 
 ## Claude Code
 

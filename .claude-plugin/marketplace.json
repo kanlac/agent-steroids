@@ -7,7 +7,7 @@
     {
       "name": "steroids",
       "source": "./plugins/steroids",
-      "description": "Core Agent Steroids skills and workflow helpers, including Skill inventory auditing"
+      "description": "Core Agent Steroids skills and workflow helpers, including CJK zip extraction and Claude Code limit recovery"
     },
     {
       "name": "dispatch",
@@ -27,7 +27,7 @@
     {
       "name": "personal",
       "source": "./plugins/personal",
-      "description": "Kan's personal cross-agent skills: shared-host rules, data-source catalog, Obsidian vault conventions, CJK zip extraction"
+      "description": "Kan's personal cross-agent skills: shared-host rules, data-source catalog, Obsidian vault conventions"
     }
   ]
 }
