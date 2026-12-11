@@ -1,6 +1,6 @@
 ---
 name: data-sources
-description: Kan 的外部数据源目录：每个数据源在哪、怎么登录或拿凭证、能查什么、用时有什么限制。做关键词与 SERP 调研、看网站收录与查询词、看产品埋点数据，或要用 Semrush、Google Search Console、PostHog 等任何第三方数据时加载；Kan 新增数据源、改访问地址或账号时也改这里。
+description: Kan 的外部数据源目录：每个数据源在哪、怎么登录或拿凭证、能查什么、用时有什么限制。做关键词与 SERP 调研、看网站收录与查询词、看产品埋点数据、查 Reddit 帖子与评论，或要用 Semrush、Google Search Console、PostHog、Reddit 等任何第三方数据时加载；Kan 新增数据源、改访问地址或账号时也改这里。
 ---
 
 # 数据源
@@ -12,6 +12,7 @@ description: Kan 的外部数据源目录：每个数据源在哪、怎么登录
 | Semrush | 关键词搜索量与难度、Google SERP、某个域名或路径的自然排名 | `references/semrush.md` |
 | Google Search Console | 自家网站的收录、查询词、请求编入索引 | `references/google-search-console.md` |
 | PostHog | 产品埋点、访问来源、UTM 到站后的行为 | `references/posthog.md` |
+| Reddit（经 Arctic Shift 存档） | Reddit 帖子与评论（分钟级延迟）、版内关键词检索、评论树、发帖量趋势 | `references/reddit.md` |
 
 ## 通用规则
 
