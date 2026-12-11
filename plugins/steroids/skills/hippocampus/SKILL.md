@@ -37,8 +37,9 @@ description: Taste rules for what belongs in an agent's context (CLAUDE.md/AGENT
 - 反：同一条规则在全局 CLAUDE.md、项目 CLAUDE.md 和某个 skill 里各有一份，措辞还略有不同。
 - 反：auto-memory 里记了一遍 skill 正文已经写明的东西。
 
-**T6 常驻层只留路由和硬约束。** 全局/项目指令是路由器，「凡 X 场景先用 skill Y」是它的正当职责；教训本体（步骤、参数表、命令序列、转义表）住对应 skill。判定：把这段删掉，对应 skill 能原样恢复这份能力吗？能就是住错了。
+**T6 常驻层只留路由和硬约束。** 全局/项目指令是路由器，「凡 X 场景先用 skill Y」是它的正当职责；教训本体（步骤、参数表、命令序列、转义表）住对应 skill。只管仓库某一块的规矩住那一块目录的 `AGENTS.md`：Claude Code 打开子目录里的文件时才加载那里的 `AGENTS.md` / `CLAUDE.md`，并展开其中的 `@路径` 导入，所以几个目录共用一份规矩时，其余目录各放一行 `@../core/AGENTS.md`（Codex 只读启动目录到仓库根这一路上的）。判定：把这段删掉，对应 skill 或子目录能原样恢复这份能力吗？能就是住错了。
 - 反：全局 CLAUDE.md 里内联某个 CLI 的完整参数表和三种失败排查步骤。
+- 反：根目录 AGENTS.md 装着解析引擎的术语表和设计原则，做营销视频也每轮加载。
 - 正：「处理飞书任务先 `lark-cli skills read <name>`，别凭记忆调命令」，一行指针，够了。
 
 **T7 Skill description 只回答「什么时候用」。** 每条 description 都常驻上下文，装太多时运行时会截短它，模型看到的更少、选得更差。写触发条件，一两句话，不讲内部流程、不堆触发词、不抢戏。
