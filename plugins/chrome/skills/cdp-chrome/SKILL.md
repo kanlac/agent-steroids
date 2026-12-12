@@ -37,23 +37,23 @@ Do not configure a shared download directory.
 ## Setup
 
 1. Pick a unique `cdp-chrome.port` and `profile_dir` for this OS user.
-2. `plugins/chrome/skills/cdp-chrome/scripts/doctor.sh` checks config, port ownership and profile consistency. If it reports another user or profile on the port, change the port.
-3. `plugins/chrome/skills/cdp-chrome/scripts/start.sh` starts GUI Chrome on that profile.
-4. Log in to the needed sites by hand; sessions persist.
+2. `scripts/doctor.sh` checks config, port ownership and profile consistency. If it reports another user or profile on the port, change the port.
+3. When a task needs this browser, run `scripts/start.sh` before the first page operation. It validates the configured instance if already running and starts it otherwise.
+4. Log in to the needed sites by hand when required; sessions persist.
 
-MCP: installing the `chrome` plugin registers the `cdp-chrome` server through the plugin-local `.mcp.json`, whose launcher reads the config, validates the listener, and runs `chrome-devtools-mcp --browserUrl http://127.0.0.1:<port>`. Do not add a duplicate project-level `.mcp.json` for the same server.
+Local sessions use `scripts/page.mjs`. Chrome is started on demand, so the debug port can be free until a task needs it.
 
 Remote MCP (optional): `scripts/remote-mcp.mjs` exposes the same `page.mjs` commands as an HTTP MCP server on a unix socket, for Claude / ChatGPT web connectors behind Cloudflare Access + Tunnel. It has no auth of its own; see `references/setup-mcp-connector.md` before exposing it.
 
 ## Target binding
 
-This skill is satisfied only when operating the configured endpoint. `scripts/page.mjs` reads the config and connects there directly. Similar tools (`mcp__chrome_devtools__*`, Playwright, Puppeteer, browser-use) are not substitutes unless proven to use `http://127.0.0.1:<port>`; they can silently attach to a different browser. If the `cdp-chrome` MCP namespace is missing, run `doctor.sh`, then use `curl -s http://127.0.0.1:<port>/json/list` and `page.mjs`; do not guess with another tool.
+This skill is satisfied only when operating the configured endpoint. `scripts/page.mjs` reads the config and connects there directly. Similar tools (`mcp__chrome_devtools__*`, Playwright, Puppeteer, browser-use) can silently attach to a different browser; verify the endpoint if diagnosing their configuration. Use `doctor.sh` to diagnose endpoint or profile mismatches.
 
 Findings about cookies, extensions, WebRTC, DNS or policy observed here prove only this profile. Record binary, user-data-dir and Profile Path from `chrome://version` before drawing conclusions; keep such validation read-only.
 
 ## Agent rules
 
-1. **Operate pages with `scripts/page.mjs`** (run it with no arguments for usage). It works only on tabs it opened, which also keeps you off other sessions' tabs. Never launch your own Chrome (`start.sh` if the instance is down), never clear cookies, change settings or install extensions. Parallel agents run in separate processes. Close a tab as soon as you've read what you need from it. Keep open the tabs the user still needs: drafts or forms waiting for their review or confirmation, and pages where they must take the next step (login, CAPTCHA, payment). List those tabs (target id and URL) in your report and leave closing them to the user or the next step. If the endpoint stops responding, retry once after a short wait, then stop and report: don't restart Chrome or open more tabs.
+1. **Operate pages with `scripts/page.mjs`** (run it with no arguments for usage). It works only on tabs it opened, which also keeps you off other sessions' tabs. Use `start.sh` for the shared instance at the start of a browser task. Never launch a separate Chrome, clear cookies, change settings or install extensions. Parallel agents run in separate processes. Close a tab as soon as you've read what you need from it. Keep open the tabs the user still needs: drafts or forms waiting for their review or confirmation, and pages where they must take the next step (login, CAPTCHA, payment). List those tabs (target id and URL) in your report and leave closing them to the user or the next step. If the endpoint stops responding, retry once after a short wait, then stop and report: don't restart Chrome or open more tabs.
 2. **With a TypeSafe key: `page.mjs run <url> "<goal>" --value name=text …` is the default, and you stay outside the loop.** Pass the user's goal whole, every part in order, one sentence per part; supply every literal it may need to type as a `--value` (it never writes text). Jev picks operation and element step by step (~0.4 s/step), follows new tabs, and leaves the tab open. On `DONE`, verify the outcome, not the path: one `eval` of the fields you care about on that tab, extract, and `close` it (or pass `--close`) unless the user still needs that tab. On a hand-back (`UNSURE`, `BLOCKED`, `STUCK`, `NEEDS_CONFIRMATION`, `MAX_STEPS`), resolve that step within the user's authorization (see the verification guidance below), then `run <target> "<same goal>"`; it continues with the history. Do not click through the middle of a task yourself or open extra tabs to re-check.
 3. **Without a key: drive the numbered table yourself.** `open` prints the elements in the viewport; `click` / `type` / `select` / `key` / `scroll` act on numbers with real input events; `do` batches several actions when they are all on the current table. Each action prints the refreshed table and returns `FAILED` (never a silent success) when an element is gone or covered. See `references/page-interaction.md`.
 4. **Look only when the table cannot tell you.** `page.mjs shot` or `take_screenshot` (~1K vision tokens) for canvas, image-only controls, layout. Reserve `take_snapshot` for small pages when you need an element ID the numbered table cannot provide.

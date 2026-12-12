@@ -79,5 +79,5 @@ agy plugin install https://github.com/kanlac/agent-steroids/tree/main/plugins/pe
 
 1. 目标 runtime 的插件列表里能看到刚安装的插件。
 2. 只安装了该 runtime 支持的插件；尤其是 Codex 中不应出现 `telegram`。
-3. 如安装 `chrome`，Claude Code / Codex 会随插件加载 `cdp-chrome` MCP launcher；继续根据 `plugins/chrome/skills/cdp-chrome/SKILL.md` 在 steroids 配置文件（macOS/Linux: `~/.config/steroids.json`；Windows: `%APPDATA%\steroids.json`）设置当前 OS 用户专属的 `cdp-chrome.port/profile_dir`，运行 `plugins/chrome/skills/cdp-chrome/scripts/doctor.sh` 验证，再用 `start.sh` 启动。
+3. 如安装 `chrome`，按 [`cdp-chrome` skill](plugins/chrome/skills/cdp-chrome/SKILL.md) 设置当前 OS 用户专属的端口和 profile，并运行 `doctor.sh` 验证。只有遇到需要共享浏览器的任务时才运行 `start.sh`，之后用 `page.mjs` 操作页面。
 4. 如安装 Claude Code 的 `telegram`，继续根据 `plugins/telegram/skills/telegram-agents/SKILL.md` 完成 Telegram agent 配置。

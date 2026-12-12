@@ -2,6 +2,8 @@
 
 状态：需求阶段，未实施。本文只定义"要什么"和"不要什么"，不绑定当前 `plugins/chrome` 的实现细节；chrome 插件正在另一条分支重构，实现方应以本文为约束、以重构后的代码为基础。
 
+chrome 1.5.0 起，插件已移除本地会话的 stdio MCP 自动注册。当前通过 [`cdp-chrome` skill](../../plugins/chrome/skills/cdp-chrome/SKILL.md) 按需使用共享 Chrome；下文保留当时的测量和共享守护进程方案。
+
 ## 1. 背景与问题
 
 cdp-chrome 插件提供一份全局共享、带登录态的有头 Chrome，供所有 agent 会话使用。Chrome 本身是复用的，但**接入层不是**：插件把 chrome-devtools-mcp 注册为 stdio 型 MCP server，宿主（Claude Code）对 stdio server 的行为是每个会话启动时立即 spawn 一份、断开后不自动重连。

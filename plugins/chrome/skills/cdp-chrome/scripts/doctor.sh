@@ -71,9 +71,9 @@ fi
 echo
 if [ "$status" -eq 0 ]; then
   if cdp_http_ready "$CDP_PORT"; then
-    echo "Doctor passed. MCP can use http://127.0.0.1:$CDP_PORT for this OS user."
+    echo "Doctor passed. Shared Chrome is ready on http://127.0.0.1:$CDP_PORT for this OS user."
   else
-    echo "Doctor passed for config/port availability. Start Chrome with:"
+    echo "Doctor passed. When a task needs shared Chrome, run:"
     echo "  $SCRIPT_DIR/start.sh"
   fi
 else

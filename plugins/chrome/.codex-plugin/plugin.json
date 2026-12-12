@@ -1,6 +1,6 @@
 {
   "name": "chrome",
-  "version": "1.4.4",
+  "version": "1.5.0",
   "description": "Shared headed Chrome provider for browser automation workflows",
   "author": {
     "name": "Kan"
@@ -14,11 +14,10 @@
     "mcp"
   ],
   "skills": "./skills/",
-  "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Agent Steroids Chrome",
     "shortDescription": "Shared headed Chrome/CDP browser provider.",
-    "longDescription": "Optional Chrome provider plugin for environments that need a shared headed Chrome instance with persistent login state via CDP/chrome-devtools-mcp.",
+    "longDescription": "Optional Chrome provider plugin for environments that need a shared headed Chrome instance with persistent login state via CDP.",
     "developerName": "Kan",
     "category": "Developer Tools",
     "capabilities": [

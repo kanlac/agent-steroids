@@ -1,6 +1,7 @@
 # CDP Chrome 统一架构
 
-> 状态：已实施  
+> 状态：历史设计记录。自 chrome 1.5.0 起，本地操作以 [`cdp-chrome` skill](../../plugins/chrome/skills/cdp-chrome/SKILL.md) 的按需启动和 `page.mjs` 为准。下文的 MCP 自动注册描述的是旧实现。
+>
 > 日期：2026-04-07
 
 ## 背景

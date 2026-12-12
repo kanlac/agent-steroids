@@ -25,7 +25,7 @@
 | `steroids` | Claude + Codex + Hermes | `extract-to-md`, `read-book`, `html-to-pdf`, `clipping`, `paper-download`, `cjk-zip`, `claude-limit-resume`, `/song` | None | `paper-download` / `clipping` may need `headed-browser` |
 | `dispatch` | Claude + Codex + Hermes | `dispatch`: task-aware model recommendations, unified effort scale, handoff and verification, `dispatch.py` lane board; `orchestrator`: multi-lane orchestrator conduct and batch scheduling | None | Maps to available subagents or agent CLIs |
 | `telegram` | Claude Code only | `telegram-agents`, `/tg-*`, `/check-release`, `telegram-notify` MCP, Telegram time hook, `guard-payload-size` hook | Claude Code + official Telegram plugin for channel sessions; Telethon/tmux/launchd for heartbeat workflows | None |
-| `chrome` | Claude + Codex + Hermes | `cdp-chrome` per-OS-user headed Chrome provider; bundled MCP wrapper for Claude Code/Codex reads current-user config; Hermes uses config-driven MCP registration | Chrome, `npx`; `mcp_servers` registration for Hermes | Provides `headed-browser`; optional replacement for Codex Chrome plugin/native browser-use |
+| `chrome` | Claude + Codex + Hermes | `cdp-chrome` per-OS-user headed Chrome provider with on-demand startup and the `page.mjs` client | Chrome, Node ≥ 22 | Provides `headed-browser`; optional replacement for Codex Chrome plugin/native browser-use |
 | `personal` | Claude + Codex + Antigravity | `mac-mini`, `data-sources`, `obsidian-vault` | None | None |
 
 ## Capability Map

@@ -5,7 +5,7 @@ Claude Code / Codex 通用增强插件集合。这个仓库同时兼容两种 ag
 - `steroids`：主体 Skills 和通用 workflow。
 - `dispatch`：跨 agent 派发，统一模型 / effort 选择、任务交接、结果验收与实时车道看板（`dispatch` skill）；多车道长期编排的编排者准则与批次调度（`orchestrator` skill）。
 - `telegram`：Claude Code 专用的 Telegram agent 运维、通知 MCP、Telegram hook。
-- `chrome`：可选的每 OS 用户一个进程的共享有头 Chrome provider；Claude Code / Codex 安装后随插件提供 `cdp-chrome` MCP 启动器。
+- `chrome`：可选的共享有头 Chrome provider。每个 OS 用户按需启动一份 Chrome，Claude Code / Codex 通过 `cdp-chrome` skill 操作。
 - `personal`：作者自己跨 agent 用的 skill（共享主机规矩、数据源目录、Obsidian 库约定），对他人多半没用。
 
 `steroids`、`dispatch`、`chrome` 和 `personal` 的 canonical skills 位于 `plugins/<plugin>/skills/` 并可跨 runtime 复用；Claude Code / Codex 通过各自 marketplace 安装；`telegram` 保持 Claude Code 专用。
@@ -24,7 +24,7 @@ Claude Code / Codex 通用增强插件集合。这个仓库同时兼容两种 ag
 | [`dispatch`](plugins/dispatch/) | Claude + Codex | `dispatch` skill：按任务特长、复杂度和成本选择模型，统一 effort 标尺，sub-agent / 外部模型 CLI 交接与结果验收，以及按编排者隔离、共用服务的零依赖只读车道看板；`orchestrator` skill：多车道编排者准则与批次调度 | Python 3（仅标准库） | 映射到当前 runtime 或本机可用的 agent CLI |
 | [`telegram`](plugins/telegram/) | Claude Code only | `telegram-agents`、`/tg-*`、`/check-release`、`telegram-notify` MCP、Telegram time hook | Claude Code + official Telegram plugin；心跳 workflow 需 Telethon/tmux/launchd | 无 |
 | [`personal`](plugins/personal/) | Claude + Codex + Antigravity | `mac-mini`、`data-sources`、`obsidian-vault` | 无 | 无 |
-| [`chrome`](plugins/chrome/) | Claude + Codex | `cdp-chrome` 每 OS 用户一个进程的共享有头 Chrome provider；Claude/Codex 内置 `cdp-chrome` MCP 启动器，会读取当前用户 steroids 配置 | Chrome、`npx`、Node ≥ 22（`page.mjs` 用内置 WebSocket） | 提供 `headed-browser`，可被 Codex Chrome plugin / 原生 browser-use 替代 |
+| [`chrome`](plugins/chrome/) | Claude + Codex | `cdp-chrome` 读取当前用户的 steroids 配置，按需启动并复用有头 Chrome，通过 `page.mjs` 操作页面 | Chrome、Node ≥ 22（`page.mjs` 用内置 WebSocket） | 提供 `headed-browser`，可被 Codex Chrome plugin / 原生 browser-use 替代 |
 
 ## Skills
 
@@ -67,7 +67,7 @@ Claude Code / Codex 通用增强插件集合。这个仓库同时兼容两种 ag
 
 | Server | Plugin | Runtime | 说明 |
 |--------|--------|---------|------|
-| `cdp-chrome` | `chrome` | Claude + Codex bundled | Claude/Codex 通过插件本地 MCP 配置启动 launcher，读取当前用户 `cdp-chrome.port/profile_dir` 并校验监听者。每个 OS 用户应使用自己的端口和 profile，并运行 `doctor.sh` 验证。 |
+| [`cdp-chrome` 远程入口](plugins/chrome/skills/cdp-chrome/references/setup-mcp-connector.md) | `chrome` | 可选的 Claude / ChatGPT 网页连接器 | 显式部署的远程 MCP，经鉴权代理调用共享 Chrome。 |
 | [`telegram-notify`](plugins/telegram/mcp-servers/telegram-notify/) | `telegram` | Claude Code only | 轻量级 Telegram 通知服务，供 agent 发送消息。 |
 
 ## Scripts
@@ -88,7 +88,7 @@ agent-steroids/
     steroids/            # 主体 skills 和通用 commands
     dispatch/           # 跨 agent 派发与多车道编排 skills（Claude + Codex）
     telegram/           # Telegram skill/commands/MCP/hooks
-    chrome/             # cdp-chrome provider（含 Claude/Codex MCP launcher 配置）
+    chrome/             # cdp-chrome provider 和可选的远程 MCP
     personal/           # 个人环境与工作约定
   docs/
     tech/               # 技术方案和架构设计
