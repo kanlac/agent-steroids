@@ -1,0 +1,4 @@
+interface:
+  display_name: "磁盘清理"
+  short_description: "分析 Mac 大目录、最新修改时间和 APFS 共享空间，按授权清理并核验"
+  default_prompt: "请用 $disk-cleanup 检查磁盘空间，列出大目录和清理建议。"

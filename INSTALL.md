@@ -33,7 +33,7 @@ claude plugin install steroids@agent-steroids
 claude plugin install chrome@agent-steroids      # 可选：共享有头 Chrome/CDP provider
 claude plugin install dispatch@agent-steroids    # 可选：跨 agent 派发与模型/effort 选择
 claude plugin install telegram@agent-steroids    # Claude Code 专用：Telegram agent 运维
-claude plugin install personal@agent-steroids    # 作者自用：本机规矩、数据源目录、笔记库约定
+claude plugin install personal@agent-steroids    # 作者自用：本机规矩、磁盘清理、数据源目录、笔记库约定
 ```
 
 验证：
@@ -56,7 +56,7 @@ codex plugin add steroids@agent-steroids
 ```bash
 codex plugin add chrome@agent-steroids           # 可选：共享有头 Chrome/CDP provider
 codex plugin add dispatch@agent-steroids         # 可选：跨 agent 派发与模型/effort 选择
-codex plugin add personal@agent-steroids         # 作者自用：本机规矩、数据源目录、笔记库约定
+codex plugin add personal@agent-steroids         # 作者自用：本机规矩、磁盘清理、数据源目录、笔记库约定
 ```
 
 验证：

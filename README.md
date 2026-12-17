@@ -23,14 +23,15 @@ Claude Code / Codex 通用增强插件集合。这个仓库同时兼容两种 ag
 | [`steroids`](plugins/steroids/) | Claude + Codex | 主体 Skills：文档处理、书籍阅读、PDF 导出、网页剪藏、论文下载、Agent 记忆管理（诊断/整理/吸收）、中文 ZIP 解压和 Claude Code 限额续跑，以及 `/song` | 无 | `paper-download` / `clipping` 的登录态或 CAPTCHA 场景需要 `headed-browser` |
 | [`dispatch`](plugins/dispatch/) | Claude + Codex | `dispatch` skill：按任务特长、复杂度和成本选择模型，统一 effort 标尺，sub-agent / 外部模型 CLI 交接与结果验收，以及按编排者隔离、共用服务的零依赖只读车道看板；`orchestrator` skill：多车道编排者准则与批次调度 | Python 3（仅标准库） | 映射到当前 runtime 或本机可用的 agent CLI |
 | [`telegram`](plugins/telegram/) | Claude Code only | `telegram-agents`、`/tg-*`、`/check-release`、`telegram-notify` MCP、Telegram time hook | Claude Code + official Telegram plugin；心跳 workflow 需 Telethon/tmux/launchd | 无 |
-| [`personal`](plugins/personal/) | Claude + Codex + Antigravity | `mac-mini`、`data-sources`、`obsidian-vault` | 无 | 无 |
+| [`personal`](plugins/personal/) | Claude + Codex + Antigravity | `mac-mini`、`disk-cleanup`、`data-sources`、`obsidian-vault` | 无 | 无 |
 | [`chrome`](plugins/chrome/) | Claude + Codex | `cdp-chrome` 读取当前用户的 steroids 配置，按需启动并复用有头 Chrome，通过 `page.mjs` 操作页面 | Chrome、Node ≥ 22（`page.mjs` 用内置 WebSocket） | 提供 `headed-browser`，可被 Codex Chrome plugin / 原生 browser-use 替代 |
 
 ## Skills
 
 | Skill | Plugin | 说明 |
 |-------|--------|------|
-| [`mac-mini`](plugins/personal/skills/mac-mini/SKILL.md) | `personal` | 共用主机规矩与磁盘清理。 |
+| [`mac-mini`](plugins/personal/skills/mac-mini/SKILL.md) | `personal` | 共用主机规矩与磁盘告警。 |
+| [`disk-cleanup`](plugins/personal/skills/disk-cleanup/SKILL.md) | `personal` | macOS 磁盘诊断、APFS 共享空间核对和按授权清理。 |
 | [`cjk-zip`](plugins/steroids/skills/cjk-zip/SKILL.md) | `steroids` | 处理中文 ZIP 文件名乱码和截断压缩包。 |
 | [`claude-limit-resume`](plugins/steroids/skills/claude-limit-resume/SKILL.md) | `steroids` | 五小时限额重置后，从终端向原 Remote Control 会话发送继续消息。 |
 | [`extract-to-md`](plugins/steroids/skills/extract-to-md/SKILL.md) | `steroids` | 将网页导出内容或 PDF 报告重构为可编辑 Markdown。处理断行修复、段落结构恢复、图片插入等。 |
