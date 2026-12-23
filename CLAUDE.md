@@ -1,6 +1,7 @@
 **IMPORTANT**: After any plugin change, update the changed plugin's runtime manifest version(s):
 - Claude Code: `plugins/<plugin>/.claude-plugin/plugin.json` when present
 - Codex: `plugins/<plugin>/.codex-plugin/plugin.json` when present
+- Antigravity: `plugins/<plugin>/.antigravity-plugin/plugin.json` when present
 
 Do not treat README/INSTALL as mandatory for every plugin version bump. Update README/INSTALL only when the user-facing feature list, setup flow, command list, skill list, hook list, MCP server list, or compatibility story changes.
 
@@ -16,7 +17,7 @@ Do not commit unless user asked to.
 
 安装、升级、启用流程统一维护在 `INSTALL.md`；`README.md` 和本文件只引用安装手册，不重复安装命令。让 agent 安装本仓库时，要求它先读取 `INSTALL.md`。
 
-Claude Code、Codex 两种 agent runtime 都支持本仓库，但 runtime 覆盖不同：Claude Code 暴露 `steroids`、`dispatch`、`telegram`、`chrome`、`personal`；Codex 暴露 `steroids`、`dispatch`、`chrome`、`personal`。`telegram` 是 Claude Code 专用插件，不提供 Codex marketplace 条目。
+Claude Code、Codex、Antigravity 三种 agent runtime 都支持本仓库，但 runtime 覆盖不同：Claude Code 暴露 `steroids`、`dispatch`、`telegram`、`chrome`、`personal`；Codex 与 Antigravity 暴露 `steroids`、`dispatch`、`chrome`、`personal`（均提供对应 `.codex-plugin/plugin.json` 和 `.antigravity-plugin/plugin.json`）。`telegram` 是 Claude Code 专用插件，不提供 Codex 或 Antigravity manifest。
 
 正式 runtime skills 只放在对应插件的 `plugins/<plugin>/skills/`，不要在根目录维护第二份或用 symlink。Codex marketplace 只声明跨运行时稳定可用的 skill 插件；Claude Code 专用的 commands、agents、hooks、MCP server 可放在对应 Claude 插件根目录下，但除非确认 Codex 支持对应运行时语义，不要把 Claude Code 专用配置直接挂到 Codex manifest。
 
@@ -35,7 +36,7 @@ Claude Code、Codex 两种 agent runtime 都支持本仓库，但 runtime 覆盖
 
 ## 公开仓库注意事项
 
-此项目是公开的 Claude Code / Codex 双 runtime 兼容插件仓库。**不要在任何文件中包含**：
+此项目是公开的 Claude Code / Codex / Antigravity 多 runtime 兼容插件仓库。**不要在任何文件中包含**：
 - 个人账号、用户名、chat_id、API key
 - 私人业务相关的 skill/agent 名称和工作流
 - 特定于个人环境的路径（使用 `~` 或 `$HOME` 代替绝对路径）

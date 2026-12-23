@@ -1,0 +1,9 @@
+{
+  "name": "chrome",
+  "version": "1.5.1",
+  "description": "Shared headed Chrome provider for browser automation workflows",
+  "author": {
+    "name": "Kan"
+  },
+  "repository": "https://github.com/kanlac/agent-steroids"
+}

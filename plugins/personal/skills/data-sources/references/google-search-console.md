@@ -1,6 +1,6 @@
 # Google Search Console
 
-- **入口**：`https://search.google.com/search-console`，在共享 cdp-chrome 里已登录 Google 账号。
-- **能查**：逐页收录状态、「测试实际网址」看 Googlebot 手机版渲染、查询词与展示点击、请求编入索引（每天约十次配额）。
-- **账号**：共享 Chrome 里登录了多个 Google 账号，只有 `authuser=1` 那个对 `tutti-studio.com` 有权限（2026-12-09 确认），打开时 URL 带 `?authuser=1`。
-- **只读数据的另一条路**：Tutti 有服务账号读逐页收录与查询词，用法见 Tutti 的 Notion「搜索需求与收录快照」第 6 节。
+- **入口**：`https://search.google.com/search-console`，在有头浏览器中复用已登录的 Google 账号。
+- **多账号提示**：若浏览器里同时登录了多个 Google 账号且默认账号无目标站点权限，可切换 URL 中的 `?authuser=<index>` 找到有权限的账号。
+- **能查**：逐页收录状态、「测试实际网址」查看 Googlebot 手机版渲染、真实查询词与展示/点击数据（比第三方工具早 1–2 个月看到新兴长尾词）、请求编入索引（每日有提交配额限制）。
+- **程序化只读**：如目标站点配置了 Google Search Console API 服务账号凭证，先检查 `~/.env` 或项目文档中的只读接法，优先走 API 批量拉取查询词与收录数据。

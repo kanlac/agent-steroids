@@ -1,7 +1,14 @@
 # Semrush
 
-- **入口**：经 Kan 购买的第三方接入面板使用，地址在 `~/.env` 的 `SEMRUSH_PANEL_URL`；面板在共享 cdp-chrome 里已登录，从面板进入 Semrush 工具。
-- **登录**：会话保存在共享 Chrome 的配置里；掉线时请 Kan 重新登录，不要输入或保存密码。
-- **能查**：Keyword Overview（月搜索量、KD）、SERP Analysis（指定地区 Google 前 20）、Organic Research（某域名或路径如 `linkedin.com/pulse/` 实际排名的关键词）、Domain Overview。
-- **自动化**：面板首页写着禁止自动化工具访问；Kan 已接受风险（2026-12-09），按 SKILL.md 的通用规则放慢节奏使用。
-- **限制**：面板未必含 Semrush 官方 API；要用 API 先问 Kan。查询可能消耗点数，遇到点数或付费确认就停。
+- **入口**：通过 Semrush 官网或第三方接入面板在有头浏览器（如 `headed-browser` / `cdp-chrome`）中使用；如有自定义面板地址或 API 凭证，先检查用户目录 `~/.env`（及当前 shell 环境变量）。
+- **登录**：复用浏览器的持久化登录态；掉线时提示用户自行重新登录，不代输或保存密码。
+- **能查**：
+  - `Keyword Overview`：月搜索量、KD、搜索意图；
+  - `SERP Analysis`：指定地区 Google 前 20 排名与外链概况；
+  - `Organic Research`（`Positions` / `Pages` / `Position Changes → New`）：查某个域名或子路径的自然搜索流量、实际排名关键词、以及近 1–2 个月刚起量的新落地页；
+  - `Domain Overview`：站点自然流量走势、品牌词 vs 非品牌词占比、外链概况。
+- **实测限制与避坑**：
+  - 对刚爆发的新词存在 1–2 个月滞后，新词可能查不到量或严重低估，需配合搜索建议、Google Trends 与 Similarweb 交叉验证；
+  - KD 不总是可信，竞争判断需结合真实 SERP 前 10 页面类型与外链强弱一起看；
+  - 访问时放慢节奏、逐页操作（建议单次查询间隔 ≥ 12 秒，过快会触发 1 分钟冷却限频）；
+  - 第三方共享面板存在每日配额上限（实测约 40 次域名/关键词页查询即可达当日 100%），批量核验前务必先排优先级，配额满即停；如涉及官方 API 或触发点数/额外付费确认，先停下来询问用户。

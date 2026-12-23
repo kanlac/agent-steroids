@@ -17,6 +17,7 @@
 |---|---|---|---|
 | Claude Code | `steroids` | `dispatch`, `chrome`, `telegram`, `personal` | 无 |
 | Codex | `steroids` | `dispatch`, `chrome`, `personal` | `telegram` |
+| Antigravity (`agy`) | `steroids` | `dispatch`, `chrome`, `personal` | `telegram` |
 
 ## Claude Code
 
@@ -67,10 +68,32 @@ codex plugin list
 
 ## Antigravity（agy）
 
-agy 不能添加自定义 marketplace，按 GitHub 子目录地址逐个安装，Claude Code 格式会自动转换；装的是副本，仓库更新后用同一地址重装：
+`steroids`、`dispatch`、`chrome`、`personal` 均已自带原生 `.antigravity-plugin/plugin.json`。采用本地仓库直连（免拷贝，拉取或修改本地仓库后实时生效）：
+
+clone 本仓库到本地后，在 `~/.gemini/config/skills.json` 中登记需要的插件 `skills` 目录（或用 `~/.gemini/config/plugins.json` 指向本仓库 `plugins/` 目录并 `exclude: ["telegram"]`）：
+
+```json
+{
+  "entries": [
+    { "path": "~/Documents/agent-steroids/plugins/steroids/skills" },
+    { "path": "~/Documents/agent-steroids/plugins/personal/skills" },
+    { "path": "~/Documents/agent-steroids/plugins/chrome/skills" },
+    { "path": "~/Documents/agent-steroids/plugins/dispatch/skills" }
+  ]
+}
+```
+
+> **T3 Code 注意事项**：T3 Code 会为每个 Antigravity provider 实例创建隔离配置目录（`~/.t3/userdata/providers/antigravity/<hash>/config/`），默认只软链了 `mcp_config.json`，没有软链 `skills.json` 或 `plugins/`。如在 T3 Code 里使用 Antigravity，需把对应配置也软链过去（然后新开会话生效）：
+> ```bash
+> for d in ~/.t3/userdata/providers/antigravity/*/config; do
+>   ln -sf ~/.gemini/config/skills.json "$d/skills.json"
+> done
+> ```
+
+验证：
 
 ```bash
-agy plugin install https://github.com/kanlac/agent-steroids/tree/main/plugins/personal
+agy plugin list
 ```
 
 ## 安装后检查

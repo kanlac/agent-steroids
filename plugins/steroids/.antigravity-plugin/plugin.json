@@ -1,0 +1,9 @@
+{
+  "name": "steroids",
+  "version": "2.14.2",
+  "description": "Core Agent Steroids skills and workflow helpers, including Skill inventory, Clash/Mihomo client config, document/paper workflows, CJK zip extraction, and Claude Code limit recovery",
+  "author": {
+    "name": "Kan"
+  },
+  "repository": "https://github.com/kanlac/agent-steroids"
+}

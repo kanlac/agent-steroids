@@ -1,6 +1,6 @@
 # agent-steroids
 
-Claude Code / Codex 通用增强插件集合。这个仓库同时兼容两种 agent runtime，但各插件的 runtime 覆盖不同。插件按用途分类，方便在不同环境中按需启用：
+Claude Code / Codex / Antigravity 通用增强插件集合。这个仓库同时兼容三种 agent runtime，但各插件的 runtime 覆盖不同。插件按用途分类，方便在不同环境中按需启用：
 
 - `steroids`：主体 Skills 和通用 workflow。
 - `dispatch`：跨 agent 派发，统一模型 / effort 选择、任务交接、结果验收与实时车道看板（`dispatch` skill）；多车道长期编排的编排者准则与批次调度（`orchestrator` skill）。
@@ -8,7 +8,7 @@ Claude Code / Codex 通用增强插件集合。这个仓库同时兼容两种 ag
 - `chrome`：可选的共享有头 Chrome provider。每个 OS 用户按需启动一份 Chrome，Claude Code / Codex 通过 `cdp-chrome` skill 操作。
 - `personal`：作者自己跨 agent 用的 skill（共享主机规矩、数据源目录、Obsidian 库约定），对他人多半没用。
 
-`steroids`、`dispatch`、`chrome` 和 `personal` 的 canonical skills 位于 `plugins/<plugin>/skills/` 并可跨 runtime 复用；Claude Code / Codex 通过各自 marketplace 安装；`telegram` 保持 Claude Code 专用。
+`steroids`、`dispatch`、`chrome` 和 `personal` 的 canonical skills 位于 `plugins/<plugin>/skills/` 并可跨 runtime 复用（均提供 `.claude-plugin`、`.codex-plugin`、`.antigravity-plugin` 三份 manifest）；`telegram` 保持 Claude Code 专用。
 
 ## 安装
 
@@ -20,11 +20,11 @@ Claude Code / Codex 通用增强插件集合。这个仓库同时兼容两种 ag
 
 | Plugin | Runtime | 包含内容 | 硬依赖 | 可选 / capability 依赖 |
 |---|---|---|---|---|
-| [`steroids`](plugins/steroids/) | Claude + Codex | 主体 Skills：文档处理、书籍阅读、PDF 导出、网页剪藏、论文下载、Agent 记忆管理（诊断/整理/吸收）、中文 ZIP 解压和 Claude Code 限额续跑，以及 `/song` | 无 | `paper-download` / `clipping` 的登录态或 CAPTCHA 场景需要 `headed-browser` |
-| [`dispatch`](plugins/dispatch/) | Claude + Codex | `dispatch` skill：按任务特长、复杂度和成本选择模型，统一 effort 标尺，sub-agent / 外部模型 CLI 交接与结果验收，以及按编排者隔离、共用服务的零依赖只读车道看板；`orchestrator` skill：多车道编排者准则与批次调度 | Python 3（仅标准库） | 映射到当前 runtime 或本机可用的 agent CLI |
+| [`steroids`](plugins/steroids/) | Claude + Codex + Antigravity | 主体 Skills：文档处理、书籍阅读、PDF 导出、网页剪藏、论文下载、Agent 记忆管理（诊断/整理/吸收）、中文 ZIP 解压和 Claude Code 限额续跑，以及 `/song`（Claude Code only） | 无 | `paper-download` / `clipping` 的登录态或 CAPTCHA 场景需要 `headed-browser` |
+| [`dispatch`](plugins/dispatch/) | Claude + Codex + Antigravity | `dispatch` skill：按任务特长、复杂度和成本选择模型，统一 effort 标尺，sub-agent / 外部模型 CLI 交接与结果验收，以及按编排者隔离、共用服务的零依赖只读车道看板；`orchestrator` skill：多车道编排者准则与批次调度 | Python 3（仅标准库） | 映射到当前 runtime 或本机可用的 agent CLI |
 | [`telegram`](plugins/telegram/) | Claude Code only | `telegram-agents`、`/tg-*`、`/check-release`、`telegram-notify` MCP、Telegram time hook | Claude Code + official Telegram plugin；心跳 workflow 需 Telethon/tmux/launchd | 无 |
 | [`personal`](plugins/personal/) | Claude + Codex + Antigravity | `mac-mini`、`disk-cleanup`、`data-sources`、`obsidian-vault` | 无 | 无 |
-| [`chrome`](plugins/chrome/) | Claude + Codex | `cdp-chrome` 读取当前用户的 steroids 配置，按需启动并复用有头 Chrome，通过 `page.mjs` 操作页面 | Chrome、Node ≥ 22（`page.mjs` 用内置 WebSocket） | 提供 `headed-browser`，可被 Codex Chrome plugin / 原生 browser-use 替代 |
+| [`chrome`](plugins/chrome/) | Claude + Codex + Antigravity | `cdp-chrome` 读取当前用户的 steroids 配置，按需启动并复用有头 Chrome，通过 `page.mjs` 操作页面 | Chrome、Node ≥ 22（`page.mjs` 用内置 WebSocket） | 提供 `headed-browser`，可被 Codex Chrome plugin / 原生 browser-use 替代 |
 
 ## Skills
 
@@ -32,6 +32,8 @@ Claude Code / Codex 通用增强插件集合。这个仓库同时兼容两种 ag
 |-------|--------|------|
 | [`mac-mini`](plugins/personal/skills/mac-mini/SKILL.md) | `personal` | 共用主机规矩与磁盘告警。 |
 | [`disk-cleanup`](plugins/personal/skills/disk-cleanup/SKILL.md) | `personal` | macOS 磁盘诊断、APFS 共享空间核对和按授权清理。 |
+| [`data-sources`](plugins/personal/skills/data-sources/SKILL.md) | `personal` | 外部数据源目录与调研规矩（先规划对齐、主动提数据源需求），覆盖 Semrush、Similarweb、GSC、PostHog、Reddit、X/Twitter、搜索建议、Google Trends、Bright Data、域名情报与平台变更等访问手法与避坑。 |
+| [`obsidian-vault`](plugins/personal/skills/obsidian-vault/SKILL.md) | `personal` | Obsidian 笔记库约定。 |
 | [`cjk-zip`](plugins/steroids/skills/cjk-zip/SKILL.md) | `steroids` | 处理中文 ZIP 文件名乱码和截断压缩包。 |
 | [`claude-limit-resume`](plugins/steroids/skills/claude-limit-resume/SKILL.md) | `steroids` | 五小时限额重置后，从终端向原 Remote Control 会话发送继续消息。 |
 | [`extract-to-md`](plugins/steroids/skills/extract-to-md/SKILL.md) | `steroids` | 将网页导出内容或 PDF 报告重构为可编辑 Markdown。处理断行修复、段落结构恢复、图片插入等。 |

@@ -1,6 +1,6 @@
 {
   "name": "personal",
-  "version": "1.4.0",
+  "version": "1.6.0",
   "description": "Kan's personal cross-agent skills: shared-host rules, disk cleanup, data-source catalog, Obsidian vault conventions",
   "author": {
     "name": "Kan"
